@@ -54,17 +54,23 @@
     padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--border);
     flex-wrap:wrap;
   }
-  .brand{display:flex;align-items:center;gap:12px;padding-top:6px;}
+  .brand{display:flex;align-items:center;gap:14px;padding-top:2px;}
   .brand .mark{
-    width:40px;height:40px;border-radius:11px;
+    width:50px;height:50px;border-radius:13px;
     background:linear-gradient(135deg,var(--teal),var(--indigo));
     display:flex;align-items:center;justify-content:center;
-    font-family:'Sora',sans-serif;font-weight:800;font-size:15px;color:#0A0E1A;
-    box-shadow:0 6px 18px rgba(84,87,224,0.30);
+    font-family:'Sora',sans-serif;font-weight:800;font-size:18px;color:#0A0E1A;
+    box-shadow:0 8px 20px rgba(84,87,224,0.34);
     flex-shrink:0;
   }
-  .brand .titles h1{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin:0;letter-spacing:0.2px;}
-  .brand .titles p{margin:2px 0 0;font-size:12.5px;color:var(--text-muted);}
+  .brand .titles h1{
+    font-family:'Fraunces',serif;font-size:25px;font-weight:700;margin:0;
+    letter-spacing:-0.2px;color:var(--text-primary);
+  }
+  .brand .titles .hotline{
+    margin:5px 0 0;font-size:12.5px;font-weight:700;color:var(--teal);
+    display:flex;align-items:center;gap:5px;letter-spacing:.1px;
+  }
   .chip{
     font-size:11.5px;font-family:'JetBrains Mono',monospace;font-weight:600;
     padding:6px 11px;border-radius:999px;border:1px solid var(--border-strong);
@@ -282,6 +288,7 @@
       <div class="mark">SK</div>
       <div class="titles">
         <h1>SKST · Sức Khỏe Doanh Thu Siêu Thị</h1>
+        <p class="hotline">📞 090.994.3004 · Liên hệ 24/24 để được hỗ trợ khi cần</p>
       </div>
     </div>
 
