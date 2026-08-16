@@ -50,11 +50,11 @@
 
   /* ===== Header ===== */
   header.topbar{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
     padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--border);
     flex-wrap:wrap;
   }
-  .brand{display:flex;align-items:center;gap:12px;}
+  .brand{display:flex;align-items:center;gap:12px;padding-top:6px;}
   .brand .mark{
     width:40px;height:40px;border-radius:11px;
     background:linear-gradient(135deg,var(--teal),var(--indigo));
@@ -65,12 +65,36 @@
   }
   .brand .titles h1{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin:0;letter-spacing:0.2px;}
   .brand .titles p{margin:2px 0 0;font-size:12.5px;color:var(--text-muted);}
-  .topbar .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .chip{
     font-size:11.5px;font-family:'JetBrains Mono',monospace;font-weight:600;
     padding:6px 11px;border-radius:999px;border:1px solid var(--border-strong);
     color:var(--text-muted);background:var(--bg-panel-2);white-space:nowrap;
   }
+
+  /* ===== Ecosystem credit banner (always visible) ===== */
+  .eco-banner{display:flex;align-items:flex-start;justify-content:flex-end;gap:14px;flex-wrap:wrap;}
+  .chip.author-chip{
+    color:var(--teal);background:var(--teal-dim);border-color:rgba(13,156,144,.35);
+    font-family:'JetBrains Mono',monospace;flex-shrink:0;padding:9px 16px;font-size:12.5px;
+  }
+  .ecosystem-card{
+    flex:0 1 auto;width:fit-content;max-width:100%;min-width:280px;
+    background:#FCF3E1;border:1px solid rgba(185,116,10,.28);border-radius:14px;
+    padding:12px 18px;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 10px 26px -16px rgba(15,23,42,0.18);
+  }
+  .eco-row{
+    display:flex;align-items:baseline;gap:8px;padding:6px 0;flex-wrap:wrap;
+    border-bottom:1px dashed rgba(185,116,10,.22);font-size:12.5px;white-space:nowrap;
+  }
+  .eco-row:last-child{border-bottom:none;}
+  .eco-domain{
+    font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--amber);
+    text-decoration:underline;text-decoration-style:dotted;white-space:nowrap;
+    cursor:pointer;transition:color .15s ease;
+  }
+  .eco-domain:hover{color:#7A5000;text-decoration-style:solid;}
+  .eco-arrow{color:rgba(185,116,10,.55);flex-shrink:0;}
+  .eco-desc{color:#6B4A0E;font-weight:600;letter-spacing:.1px;white-space:nowrap;}
 
   /* ===== Store name banner ===== */
   .store-banner{
@@ -244,6 +268,9 @@
   @media (max-width:700px){
     .store-banner h2{font-size:20px;}
     .gauge-card{grid-row:auto;}
+    .eco-banner{justify-content:flex-start;}
+    .ecosystem-card{width:100%;}
+    .eco-row, .eco-desc{white-space:normal;}
   }
 </style>
 </head>
@@ -257,8 +284,16 @@
         <h1>SKST · Sức Khỏe Doanh Thu Siêu Thị</h1>
       </div>
     </div>
-    <div class="meta">
-      <span class="chip" id="reportMonthChip">THÁNG 08/2026</span>
+
+    <div class="eco-banner">
+      <span class="chip author-chip">Tác giả: 46480</span>
+      <div class="ecosystem-card">
+        <div class="eco-row"><a class="eco-domain" href="https://quocpro.com" target="_blank" rel="noopener">QUOCPRO.COM</a><span class="eco-arrow">⇒</span><span class="eco-desc">1 Click Chuột Cài Đặt Xong Laptop Bán Mới</span></div>
+        <div class="eco-row"><a class="eco-domain" href="https://bi.quocpro.com" target="_blank" rel="noopener">BI.QUOCPRO.COM</a><span class="eco-arrow">⇒</span><span class="eco-desc">Đổ Sức Khỏe Doanh Thu ST (Vùng HCM)</span></div>
+        <div class="eco-row"><a class="eco-domain" href="https://skst.quocpro.com" target="_blank" rel="noopener">SKST.QUOCPRO.COM</a><span class="eco-arrow">⇒</span><span class="eco-desc">Đổ SKDT / Tăng Giảm NNH / Hiệu Quả NHTĐ Cả Nước</span></div>
+        <div class="eco-row"><a class="eco-domain" href="https://sknv.quocpro.com" target="_blank" rel="noopener">SKNV.QUOCPRO.COM</a><span class="eco-arrow">⇒</span><span class="eco-desc">Đổ Sức Khỏe DT/NHTĐ Nhân Viên ST</span></div>
+        <div class="eco-row"><a class="eco-domain" href="https://rt.quocpro.com" target="_blank" rel="noopener">RT.QUOCPRO.COM</a><span class="eco-arrow">⇒</span><span class="eco-desc">Đổ DT/NHTĐ Realtime Trong Ca Làm Việc</span></div>
+      </div>
     </div>
   </header>
 
@@ -286,8 +321,8 @@
         </div>
         <div class="actions-row">
           <button class="btn primary" id="processBtn">⚡ Đổ Sức Khỏe DT ST · Tăng Giảm Cùng Kỳ NNH · Hiệu Quả NHTĐ</button>
-          <button class="btn secondary" id="exportExcelBtn">📊 Xuất File Excel</button>
-          <button class="btn secondary" id="captureBtn">📸 Chụp Dashboard</button>
+          <button class="btn secondary" id="exportExcelBtn" style="display:none;">📊 Xuất File Excel</button>
+          <button class="btn secondary" id="captureBtn" style="display:none;">📸 Chụp Dashboard</button>
         </div>
         <div class="status-msg" id="statusMsg"></div>
       </div>
@@ -298,7 +333,6 @@
   <div class="pre-empty" id="preEmpty">
     <div class="ic">◈</div>
     <h3>Dashboard sẽ hiện đầy đủ ở đây</h3>
-    <p>Dán dữ liệu vào 3 ô phía trên rồi bấm "Xử lý dữ liệu" để xem chỉ số sức khỏe, tăng/giảm cùng kỳ và hiệu quả thi đua.</p>
   </div>
 
   <!-- ===== FULL DASHBOARD (ẩn cho tới khi xử lý xong) ===== -->
@@ -844,6 +878,8 @@ function process(){
   document.getElementById('preEmpty').style.display = 'none';
   const dashEl = document.getElementById('dashboardContent');
   dashEl.style.display = 'block';
+  document.getElementById('exportExcelBtn').style.display = '';
+  document.getElementById('captureBtn').style.display = '';
 
   let notes = [];
 
