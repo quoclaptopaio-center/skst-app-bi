@@ -1,0 +1,23 @@
+{
+  "name": "skst-app-bi",
+  "version": "1.0.0",
+  "description": "SKST — Sức Khỏe Doanh Thu Siêu Thị",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quoclaptopaio-center/skst-app-bi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/quoclaptopaio-center/skst-app-bi/issues"
+  },
+  "homepage": "https://github.com/quoclaptopaio-center/skst-app-bi#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
